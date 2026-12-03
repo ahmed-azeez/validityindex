@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "validityindex: Easy Content and Face Validity Indices (CVI, FVI, CVR) with Charts",
+  author  = person("Ahmed", "Azeez"),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://github.com/ahmed-azeez/validityindex",
+  textVersion = paste0("Azeez A (2026). validityindex: Easy Content and Face Validity Indices (CVI, FVI, CVR) with Charts. R package version ",
+                       meta$Version, ". https://github.com/ahmed-azeez/validityindex")
+)

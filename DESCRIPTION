@@ -1,0 +1,30 @@
+Package: validityindex
+Type: Package
+Title: Easy Content and Face Validity Indices (CVI, FVI, CVR) with Charts
+Version: 0.1.0
+Authors@R: person("Ahmed", "Azeez", email = "ahmed.azeez1987@gmail.com",
+    role = c("aut", "cre"))
+Description: Calculates the item- and scale-level Content Validity Index
+    (I-CVI, S-CVI/Ave, S-CVI/UA) with the modified kappa statistic, the
+    Face Validity Index (I-FVI, S-FVI/Ave, S-FVI/UA) and Lawshe's Content
+    Validity Ratio (CVR) with exact binomial critical values. Each analysis
+    is a single function call on a data frame or an Excel/CSV file, and
+    returns a printed interpretation, publication-ready charts, a ready-to-use
+    reporting paragraph and an Excel export. Methods follow Yusoff (2019)
+    <doi:10.21315/eimj2019.11.2.6>, Yusoff (2019)
+    <doi:10.21315/eimj2019.11.3.6>, Lynn (1986)
+    <doi:10.1097/00006199-198611000-00017>, Polit, Beck and Owen (2007)
+    <doi:10.1002/nur.20199>, Lawshe (1975)
+    <doi:10.1111/j.1744-6570.1975.tb01393.x> and Ayre and Scally (2014)
+    <doi:10.1177/0748175613513808>.
+License: MIT + file LICENSE
+URL: https://github.com/ahmed-azeez/validityindex,
+    https://ahmed-azeez.github.io/apps/CVI-FVI-CVR-calculator.html
+BugReports: https://github.com/ahmed-azeez/validityindex/issues
+Depends: R (>= 3.5)
+Imports: ggplot2 (>= 3.4.0), readxl, stats, utils
+Suggests: writexl, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.1
