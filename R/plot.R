@@ -101,15 +101,14 @@ plot.validity_index <- function(x, type = c("items", "donut", "raters", "distrib
   g <- ggplot2::ggplot(d, ggplot2::aes(x = rater, y = p)) +
     ggplot2::geom_col(fill = .accent, width = 0.62) +
     ggplot2::geom_hline(yintercept = mn, linetype = "dashed", linewidth = 0.7) +
-    ggplot2::annotate("text", x = Inf, y = mn, label = paste0("mean ", .f2(mn)), hjust = 1.05, vjust = -0.6,
-                      size = 3.4, fontface = "bold") +
     ggplot2::scale_y_continuous(limits = c(0, 1.08), breaks = seq(0, 1, .25)) +
     ggplot2::labs(title = paste0("Rater profile"), x = NULL,
                   y = if (x$type == "cvr") "Proportion rated essential" else "Proportion rated 3 or 4",
-                  subtitle = paste0("Share of the ", x$K, " items each ", L$rater, " rated positively")) +
+                  subtitle = paste0("Share of the ", x$K, " items each ", L$rater, " rated positively; dashed line = mean ", .f2(mn))) +
     .theme() + ggplot2::theme(panel.grid.major.x = ggplot2::element_blank())
   if (x$N <= 25) g <- g + ggplot2::geom_text(ggplot2::aes(label = .f2(p)), vjust = -0.4, size = 3)
-  if (x$N > 15) g <- g + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, vjust = 0.5))
+  if (x$N > 6) g <- g + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = if (x$N > 20) 90 else 45,
+                                                                              hjust = 1, vjust = if (x$N > 20) 0.5 else 1))
   g
 }
 
@@ -127,9 +126,10 @@ plot.validity_index <- function(x, type = c("items", "donut", "raters", "distrib
   d$item <- factor(d$item, levels = rev(unique(rownames(m))))
   d <- d[d$n > 0, ]
   dark <- sc[c(1, length(sc))]
-  ggplot2::ggplot(d, ggplot2::aes(x = n, y = item, fill = rating)) +
+  d$ink <- d$rating %in% dark
+  ggplot2::ggplot(d, ggplot2::aes(x = n, y = item, fill = rating, group = rating)) +
     ggplot2::geom_col(position = ggplot2::position_stack(reverse = TRUE), width = 0.65, colour = "white", linewidth = 0.6) +
-    ggplot2::geom_text(ggplot2::aes(label = n, colour = rating %in% dark),
+    ggplot2::geom_text(ggplot2::aes(label = n, colour = ink),
                        position = ggplot2::position_stack(vjust = 0.5, reverse = TRUE), size = 3.2, fontface = "bold",
                        show.legend = FALSE) +
     ggplot2::scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "grey10"), guide = "none") +
@@ -143,4 +143,4 @@ plot.validity_index <- function(x, type = c("items", "donut", "raters", "distrib
     ggplot2::guides(fill = ggplot2::guide_legend(nrow = if (length(sc) == 4) 2 else 1))
 }
 
-utils::globalVariables(c("value", "item", "decision", "lab", "hj", "n", "rater", "p", "rating"))
+utils::globalVariables(c("value", "item", "decision", "lab", "hj", "n", "rater", "p", "rating", "ink"))
