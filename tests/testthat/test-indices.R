@@ -58,7 +58,9 @@ test_that("files round-trip", {
   expect_equal(round(cvi(f)$summary$ave, 2), 0.91)
   skip_if_not_installed("writexl")
   x <- tempfile(fileext = ".xlsx")
-  validity_template("all", file = x, raters = 10, items = 12)
+  validity_template(x, raters = 10, items = 12)
+  expect_equal(readxl::excel_sheets(x), c("Instructions", "CVI", "FVI", "CVR"))
+  expect_error(save_results(cvi(cvi_example)), "file name")
   writexl::write_xlsx(list(Instructions = data.frame(a = "x"), CVI = cvi_example,
                            FVI = fvi_example[0, ], CVR = cvr_example), x)
   all <- validity_all(x)

@@ -1,4 +1,4 @@
-# validityindex <img src="https://img.shields.io/badge/R-package-1b64be" align="right"/>
+# cvi <img src="https://img.shields.io/badge/R-package-1b64be" align="right"/>
 
 **Easy Content Validity Index (CVI), Face Validity Index (FVI) and Content Validity Ratio (CVR) in R — with charts and ready-to-use reporting text.**
 
@@ -10,19 +10,25 @@ Prefer not to use R? The same calculations run in your browser: **[online calcul
 
 ## 1. Install (once)
 
-Copy these two lines into the R (or RStudio) console and press Enter:
+From CRAN (once the package has been accepted there):
 
 ```r
-install.packages(c("remotes", "writexl"))
+install.packages("cvi")
+```
+
+Latest version from GitHub (works now):
+
+```r
+install.packages("remotes")
 remotes::install_github("ahmed-azeez/validityindex")
 ```
 
-If R asks *"Do you want to update packages?"*, type `3` (None) and press Enter.
+If R asks *"Do you want to update packages?"*, type `3` (None) and press Enter. A warning that "Rtools is required" can be ignored: this package does not need it.
 
 ## 2. Use it (every time)
 
 ```r
-library(validityindex)
+library(cvi)
 
 # Pick your Excel/CSV file from a window:
 result <- cvi(file.choose())      # Content Validity Index
@@ -30,7 +36,7 @@ result                            # shows the table + interpretation
 plot(result, "all")               # shows the four charts
 report(result)                    # Methods and Results text for your paper
 save_results(result, "cvi_results.xlsx")   # Excel file with all tables
-save_plots(result)                # saves the four charts as 300-dpi PNG files
+save_plots(result, "my_charts")   # saves the four charts as 300-dpi PNG files
 ```
 
 For the other indices, only the first word changes:
@@ -66,8 +72,8 @@ One row per item, one column per rater. The first column holds the item names.
 Get a blank Excel template:
 
 ```r
-validity_template()            # one workbook with CVI, FVI and CVR sheets
-validity_all("validity_template.xlsx")   # analyse every filled sheet at once
+validity_template("my_template.xlsx")   # one workbook with CVI, FVI and CVR sheets
+validity_all("my_template.xlsx")        # analyse every filled sheet at once
 ```
 
 Templates downloaded from the online calculator work too.
@@ -106,5 +112,5 @@ The package reproduces the worked example in Yusoff (2019): S-CVI/Ave = 0.91, S-
 ## How to cite
 
 ```r
-citation("validityindex")
+citation("cvi")
 ```

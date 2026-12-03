@@ -4,13 +4,14 @@
 \alias{save_results}
 \title{Save results to Excel (or CSV)}
 \usage{
-save_results(x, file = "validity_results.xlsx")
+save_results(x, file)
 }
 \arguments{
 \item{x}{A result from [cvi()], [fvi()] or [cvr()], or a list of results
 from [validity_all()].}
 
-\item{file}{File name, e.g. `"cvi_results.xlsx"`.}
+\item{file}{File name, e.g. `"cvi_results.xlsx"`. The file is saved in
+your working folder (see `getwd()`) unless you give a full path.}
 }
 \value{
 The file path, invisibly.

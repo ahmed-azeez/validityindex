@@ -5,16 +5,16 @@
 \title{Make a blank data-entry template}
 \usage{
 validity_template(
+  file,
   type = c("all", "cvi", "fvi", "cvr"),
-  file = NULL,
   raters = 10,
   items = 10
 )
 }
 \arguments{
-\item{type}{`"all"` (default), `"cvi"`, `"fvi"` or `"cvr"`.}
+\item{file}{File name, e.g. `"my_template.xlsx"` (or `.csv` for a single index).}
 
-\item{file}{File name. Default: e.g. `"validity_template.xlsx"`.}
+\item{type}{`"all"` (default), `"cvi"`, `"fvi"` or `"cvr"`.}
 
 \item{raters}{Number of rater columns (default 10).}
 
@@ -29,5 +29,5 @@ rater, ready to fill in. `type = "all"` makes one workbook with an
 Instructions sheet and separate CVI, FVI and CVR sheets.
 }
 \examples{
-validity_template("cvr", file = tempfile(fileext = ".csv"))
+validity_template(tempfile(fileext = ".csv"), type = "cvr")
 }

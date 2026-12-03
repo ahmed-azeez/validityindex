@@ -18,7 +18,7 @@ report <- function(x, print = TRUE) {
   fl <- if (length(flag)) paste0(" ", if (length(flag) > 1) "Items " else "Item ",
                                  paste(flag, collapse = ", "), " fell below the criterion and ",
                                  if (length(flag) > 1) "were" else "was", " [revised/removed].") else ""
-  pkg <- "the validityindex R package (Azeez, 2026)"
+  pkg <- "the cvi R package (Azeez, 2026)"
   rng <- function(v) paste0(.f2(min(v)), " to ", .f2(max(v)))
   txt <- switch(x$type,
     cvi = c(
@@ -57,13 +57,15 @@ report <- function(x, print = TRUE) {
 #' with a `.csv` name only the item table is saved.
 #' @param x A result from [cvi()], [fvi()] or [cvr()], or a list of results
 #'   from [validity_all()].
-#' @param file File name, e.g. `"cvi_results.xlsx"`.
+#' @param file File name, e.g. `"cvi_results.xlsx"`. The file is saved in
+#'   your working folder (see `getwd()`) unless you give a full path.
 #' @return The file path, invisibly.
 #' @examples
 #' f <- tempfile(fileext = ".csv")
 #' save_results(cvi(cvi_example), f)
 #' @export
-save_results <- function(x, file = "validity_results.xlsx") {
+save_results <- function(x, file) {
+  if (missing(file)) stop("Please give a file name, e.g. save_results(result, \"cvi_results.xlsx\")", call. = FALSE)
   res <- if (inherits(x, "validity_index")) list(x) else x
   if (tolower(tools::file_ext(file)) == "csv") {
     utils::write.csv(res[[1]]$items, file, row.names = FALSE)
@@ -95,15 +97,15 @@ save_results <- function(x, file = "validity_results.xlsx") {
 #' Save all four charts as image files
 #'
 #' @param x A result from [cvi()], [fvi()] or [cvr()].
-#' @param folder Folder to save into (created if needed). Default: the
-#'   current working folder.
+#' @param folder Folder to save into, e.g. `"my_charts"` (created if needed).
 #' @param format `"png"` (default), `"pdf"`, `"tiff"` or `"svg"`.
 #' @param dpi Resolution for png/tiff (default 300, suitable for journals).
 #' @return The file paths, invisibly.
 #' @examples
 #' save_plots(cvi(cvi_example), folder = tempdir())
 #' @export
-save_plots <- function(x, folder = ".", format = "png", dpi = 300) {
+save_plots <- function(x, folder, format = "png", dpi = 300) {
+  if (missing(folder)) stop("Please give a folder name, e.g. save_plots(result, \"my_charts\")", call. = FALSE)
   stopifnot(inherits(x, "validity_index"))
   if (!dir.exists(folder)) dir.create(folder, recursive = TRUE)
   sizes <- list(items = c(7, 1.6 + 0.28 * x$K), donut = c(7, 4.5), raters = c(7, 4.5),
@@ -124,17 +126,17 @@ save_plots <- function(x, folder = ".", format = "png", dpi = 300) {
 #' Creates an Excel (or CSV) file with one row per item and one column per
 #' rater, ready to fill in. `type = "all"` makes one workbook with an
 #' Instructions sheet and separate CVI, FVI and CVR sheets.
+#' @param file File name, e.g. `"my_template.xlsx"` (or `.csv` for a single index).
 #' @param type `"all"` (default), `"cvi"`, `"fvi"` or `"cvr"`.
-#' @param file File name. Default: e.g. `"validity_template.xlsx"`.
 #' @param raters Number of rater columns (default 10).
 #' @param items Number of item rows (default 10).
 #' @return The file path, invisibly.
 #' @examples
-#' validity_template("cvr", file = tempfile(fileext = ".csv"))
+#' validity_template(tempfile(fileext = ".csv"), type = "cvr")
 #' @export
-validity_template <- function(type = c("all", "cvi", "fvi", "cvr"), file = NULL, raters = 10, items = 10) {
+validity_template <- function(file, type = c("all", "cvi", "fvi", "cvr"), raters = 10, items = 10) {
+  if (missing(file)) stop("Please give a file name, e.g. validity_template(\"my_template.xlsx\")", call. = FALSE)
   type <- match.arg(type)
-  if (is.null(file)) file <- if (type == "all") "validity_template.xlsx" else paste0(type, "_template.xlsx")
   make <- function(t) {
     d <- data.frame(Item = paste("Item", seq_len(items)), matrix(NA_real_, items, raters))
     names(d)[-1] <- paste0(if (t == "fvi") "Rater_" else "Expert_", seq_len(raters))

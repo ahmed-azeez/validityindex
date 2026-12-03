@@ -1,3 +1,3 @@
 library(testthat)
-library(validityindex)
-test_check("validityindex")
+library(cvi)
+test_check("cvi")

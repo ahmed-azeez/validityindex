@@ -4,13 +4,12 @@
 \alias{save_plots}
 \title{Save all four charts as image files}
 \usage{
-save_plots(x, folder = ".", format = "png", dpi = 300)
+save_plots(x, folder, format = "png", dpi = 300)
 }
 \arguments{
 \item{x}{A result from [cvi()], [fvi()] or [cvr()].}
 
-\item{folder}{Folder to save into (created if needed). Default: the
-current working folder.}
+\item{folder}{Folder to save into, e.g. `"my_charts"` (created if needed).}
 
 \item{format}{`"png"` (default), `"pdf"`, `"tiff"` or `"svg"`.}
 

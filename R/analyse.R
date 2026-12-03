@@ -223,10 +223,12 @@ kappa_rating <- function(kappa) {
 #' @param file Path to the `.xlsx` workbook.
 #' @return A named list of results (`cvi`, `fvi`, `cvr`), one for each sheet found.
 #' @examples
-#' \dontrun{
-#' all <- validity_all("my_ratings.xlsx")
-#' all$cvi
-#' plot(all$cvr)
+#' if (requireNamespace("writexl", quietly = TRUE)) {
+#'   f <- tempfile(fileext = ".xlsx")
+#'   writexl::write_xlsx(list(CVI = cvi_example, CVR = cvr_example), f)
+#'   all <- validity_all(f)
+#'   all$cvi
+#'   plot(all$cvr)
 #' }
 #' @export
 validity_all <- function(file) {
