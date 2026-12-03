@@ -1,4 +1,6 @@
-# cvi <img src="https://img.shields.io/badge/R-package-1b64be" align="right"/>
+# cvi
+
+[![R-CMD-check](https://github.com/ahmed-azeez/validityindex/actions/workflows/r.yml/badge.svg)](https://github.com/ahmed-azeez/validityindex/actions/workflows/r.yml)
 
 **Easy Content Validity Index (CVI), Face Validity Index (FVI) and Content Validity Ratio (CVR) in R — with charts and ready-to-use reporting text.**
 
